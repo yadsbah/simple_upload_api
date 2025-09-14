@@ -1,0 +1,24 @@
+version: "3.8"
+services:
+  uploadapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ${ROOT_UPLOAD_DIR}:${CONTAINER_UPLOAD_DIR}
+    environment:
+      - CONTAINER_UPLOAD_DIR=${CONTAINER_UPLOAD_DIR}
+      - ROOT_UPLOAD_DIR=${ROOT_UPLOAD_DIR}
+      - UPLOAD_SECRET=${UPLOAD_SECRET}
+  nginx:
+    image: nginx:1.29.1-alpine
+    restart: unless-stopped
+    ports:
+      - 9999:80
+    volumes:
+      - ${ROOT_UPLOAD_DIR}:${CONTAINER_UPLOAD_DIR}
+      - ./nginx:/etc/nginx/conf.d
+    depends_on:
+      - uploadapi
+
