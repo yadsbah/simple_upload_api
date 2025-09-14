@@ -40,7 +40,7 @@ A high-performance file upload service built with **Elysia** and **Bun** runtime
 1. **Clone the repository**
 
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/yadsbah/simple_upload_api.git
    cd uploadapi
    ```
 
